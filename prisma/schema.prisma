@@ -1,0 +1,39 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id            String    @id @default(cuid())
+  email         String    @unique
+  password_hash String
+  created_at    DateTime  @default(now())
+  scenarios     MortgageScenario[]
+}
+
+model MortgageScenario {
+  id                    String   @id @default(cuid())
+  user_id               String
+  user                  User     @relation(fields: [user_id], references: [id], onDelete: Cascade)
+  name                  String
+  purchase_price        Float
+  down_payment          Float
+  interest_rate         Float
+  amortization_years    Int
+  term_years            Int
+  extra_monthly_payment Float    @default(0)
+  annual_lump_sum       Float    @default(0)
+  investment_initial    Float    @default(0)
+  investment_return     Float    @default(0)
+  appreciation_rate     Float    @default(0)
+  inflation_rate        Float    @default(0)
+  created_at            DateTime @default(now())
+  updated_at            DateTime @updatedAt
+}
